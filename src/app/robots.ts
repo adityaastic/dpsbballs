@@ -5,6 +5,8 @@ const baseUrl = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.dspballs.co.in"
 ).replace(/\/$/, "");
 
+export const revalidate = 86400;
+
 export default async function robots(): Promise<MetadataRoute.Robots> {
   const techConfig = await getTechnicalSeoConfig();
   const allowAll = techConfig.robotsTxt.allowIndexing !== false;

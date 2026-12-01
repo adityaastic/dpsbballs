@@ -108,7 +108,7 @@ export default function Footer({ products, site }: { products: Product[]; site: 
           <ul className="mt-5 space-y-2.5 text-sm text-white/60">
             {quickLinks.map(item => (
               <li key={item.href}>
-                <Link href={item.href}
+                <Link href={item.href} prefetch={false}
                   className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">
                   {item.label}
                 </Link>
@@ -129,7 +129,7 @@ export default function Footer({ products, site }: { products: Product[]; site: 
           <ul className="mt-5 space-y-2.5 text-sm text-white/60">
             {products.slice(0, 6).map(p => (
               <li key={p.slug}>
-                <Link href={`/products/${p.slug}`}
+                <Link href={`/products/${p.slug}`} prefetch={false}
                   className="inline-block hover:text-white hover:translate-x-1 transition-all duration-200">
                   {p.title}
                 </Link>

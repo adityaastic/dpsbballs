@@ -8,7 +8,15 @@ import {
 } from "@/lib/seoCms";
 import { verifySession } from "@/lib/auth";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 86400;
+export const dynamicParams = true;
+
+export async function generateStaticParams() {
+  const articles = await getAllBlogArticles();
+  return articles
+    .filter((a) => a.status === "published")
+    .map((a) => ({ slug: a.slug }));
+}
 
 export async function generateMetadata({
   params,

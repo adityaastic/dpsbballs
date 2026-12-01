@@ -101,7 +101,7 @@ export default function Header({ navLinks, site }: Props) {
         {/* ── Desktop Nav ── */}
         <nav className="hidden lg:flex items-center gap-2 xl:gap-3">
           {standalone.map(link => (
-            <Link key={link.href} href={link.href}
+            <Link key={link.href} href={link.href} prefetch={false}
               className={`nav-link ${isActive(link) ? "nav-link-active" : ""}`}>
               {link.label}
             </Link>
@@ -137,6 +137,7 @@ export default function Header({ navLinks, site }: Props) {
                       <Link
                         key={item.href}
                         href={item.href}
+                        prefetch={false}
                         className={`nav-dropdown-item ${isActive(item) ? "nav-dropdown-item-active" : ""}`}
                         role="menuitem"
                       >
@@ -158,7 +159,7 @@ export default function Header({ navLinks, site }: Props) {
 
         {/* ── Right: quick actions ── */}
         <div className="flex items-center gap-3">
-          <Link href="/contact" className="btn btn-primary inline-flex text-sm py-2.5 px-5">
+          <Link href="/contact" prefetch={false} className="btn btn-primary inline-flex text-sm py-2.5 px-5">
             Get a Quote
             <IconArrow />
           </Link>

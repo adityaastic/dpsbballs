@@ -5,6 +5,7 @@ const JWT_SECRET = new TextEncoder().encode(
   process.env.JWT_SECRET || "dsp-admin-secret-key-change-in-production-please-2024"
 );
 const COOKIE_NAME = "dsp_admin_session";
+const ADMIN_HINT_COOKIE = "dsp_admin_hint";
 
 export type AdminRole = "admin" | "seo_manager" | "seo_editor" | "editor";
 
@@ -31,6 +32,18 @@ export async function createSession(payload: AdminJWTPayload): Promise<string> {
     maxAge: 60 * 60 * 24 * 7,
   });
 
+  if (payload.role === "admin") {
+    cookieStore.set(ADMIN_HINT_COOKIE, "1", {
+      httpOnly: false,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: 60 * 60 * 24 * 7,
+    });
+  } else {
+    cookieStore.delete(ADMIN_HINT_COOKIE);
+  }
+
   return token;
 }
 
@@ -50,4 +63,5 @@ export async function verifySession(): Promise<AdminJWTPayload | null> {
 export async function destroySession() {
   const cookieStore = await cookies();
   cookieStore.delete(COOKIE_NAME);
+  cookieStore.delete(ADMIN_HINT_COOKIE);
 }

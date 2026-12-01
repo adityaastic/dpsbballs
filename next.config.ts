@@ -39,6 +39,16 @@ const nextConfig: NextConfig = {
         destination: "/products/:slug*",
         permanent: true,
       },
+      {
+        source: "/catalogue",
+        destination: "/products",
+        permanent: true,
+      },
+      {
+        source: "/enquire",
+        destination: "/contact",
+        permanent: true,
+      },
     ];
   },
   async headers() {

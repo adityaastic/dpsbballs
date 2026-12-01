@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { getSupabaseAdmin } from "./supabase";
 
 export type ProductBannerConfig = {
@@ -58,9 +59,9 @@ function normalizeSlugKey(slug: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-export async function getAllProductBannersMap(): Promise<
+export const getAllProductBannersMap = cache(async (): Promise<
   Record<string, ProductBannerConfig>
-> {
+> => {
   try {
     const supabase = getSupabaseAdmin();
     const { data, error } = await supabase
@@ -80,7 +81,7 @@ export async function getAllProductBannersMap(): Promise<
   } catch {
     return {};
   }
-}
+});
 
 export async function getProductBannerConfig(
   productSlug: string,

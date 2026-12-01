@@ -6,13 +6,11 @@ import ProductHeroBanner from "@/components/ProductHeroBanner";
 import { getProduct, getProducts } from "@/lib/cms";
 import { resolveNextPageMetadata } from "@/lib/seoCms";
 import { getProductBannerConfig } from "@/lib/productBanners";
-import { verifySession } from "@/lib/auth";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamic = "force-dynamic";
 export const dynamicParams = true;
-export const revalidate = 0;
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
   const products = await getProducts();
@@ -49,14 +47,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductDetailPage({ params }: Props) {
   const { slug } = await params;
-  const [product, products, session] = await Promise.all([
+  const [product, products] = await Promise.all([
     getProduct(slug),
     getProducts(),
-    verifySession(),
   ]);
   if (!product) notFound();
 
-  const isAdmin = Boolean(session && session.role === "admin");
   const initialBanner = await getProductBannerConfig(
     product.slug,
     (product as any).id || (product as any)._id
@@ -128,7 +124,6 @@ export default async function ProductDetailPage({ params }: Props) {
       <ProductHeroBanner
         product={product}
         initialBanner={initialBanner}
-        isAdmin={isAdmin}
       />
 
       <section className="section">

@@ -15,7 +15,7 @@ type ProductHeroBannerProps = {
     imageUrl?: string;
   };
   initialBanner: ProductBannerConfig;
-  isAdmin: boolean;
+  isAdmin?: boolean;
 };
 
 type MediaLibraryItem = {
@@ -32,8 +32,9 @@ function isVideoUrl(url?: string): boolean {
 export default function ProductHeroBanner({
   product,
   initialBanner,
-  isAdmin,
+  isAdmin: initialIsAdmin = false,
 }: ProductHeroBannerProps) {
+  const [isAdmin, setIsAdmin] = useState<boolean>(initialIsAdmin);
   const [savedBanner, setSavedBanner] =
     useState<ProductBannerConfig>(initialBanner);
   const [draftBanner, setDraftBanner] =
@@ -60,6 +61,29 @@ export default function ProductHeroBanner({
 
   const bgVideoRef = useRef<HTMLVideoElement | null>(null);
   const showcaseVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  // Verify admin status client-side ONLY if admin hint cookie is present (zero API calls for public visitors)
+  useEffect(() => {
+    if (initialIsAdmin) {
+      setIsAdmin(true);
+      return;
+    }
+    if (typeof document === "undefined" || !document.cookie.includes("dsp_admin_hint=1")) {
+      return;
+    }
+    let cancelled = false;
+    fetch("/api/admin/auth/me", { credentials: "same-origin" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data?.user?.role === "admin") {
+          setIsAdmin(true);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [initialIsAdmin]);
 
   // Sync if product changes via navigation
   useEffect(() => {

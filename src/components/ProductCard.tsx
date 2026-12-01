@@ -12,6 +12,7 @@ export default function ProductCard({ product }: { product: Product }) {
   return (
     <Link
       href={`/products/${product.slug}`}
+      prefetch={false}
       className="product-card group block bg-white border border-[var(--line)] rounded-xl overflow-hidden shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-md)] transition-all duration-300 hover:-translate-y-1"
     >
       {hasImage ? (

@@ -23,7 +23,7 @@ type SiteData = {
   highlights: SiteHighlight[];
 };
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 function isVideo(url?: string): boolean {
   if (!url) return false;
